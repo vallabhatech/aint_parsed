@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="description" content="A small collection of sound-led escapes. Pick a scene, press play, and let the noise fall away." />
+    <title>parsed — little escapes for loud days</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23c9fa78'/%3E%3Cpath d='M30 26h18c17 0 27 10 27 24S65 74 48 74H30V26zm16 36c8 0 13-4 13-12s-5-12-13-12h-3v24h3z' fill='%23101010'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./app.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+        <a class="wordmark" href="#top" aria-label="parsed home"><span class="wordmark-mark">p.</span><span>parsed</span></a>
+        <div class="topbar-note"><span class="live-dot" aria-hidden="true"></span> made for the in-between</div>
+        <a class="topbar-link" href="#experiences">find your quiet <span aria-hidden="true">↘</span></a>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>VOL. 01</span><span class="eyebrow-line"></span><span>FOUR WAYS TO EXHALE</span></p>
+            <h1 id="hero-title">A little less<br /><span>noise.</span></h1>
+            <p class="hero-description">Pick a place to land. Press play. For a minute, the rest can wait.</p>
+            <a href="#experiences" class="scroll-cue"><span class="scroll-cue-icon" aria-hidden="true">↓</span> choose your atmosphere</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-orb"><div class="hero-orb-core"></div><span class="hero-orb-caption">take<br />a breath</span></div>
+            <span class="art-label art-label-top">SOUND / 001</span><span class="art-label art-label-bottom">12° 34' 56.7" N</span>
+            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+          </div>
+          <div class="hero-index" aria-hidden="true">01 <span>—</span> 04</div>
+        </section>
+
+        <section class="experience-section" id="experiences" aria-labelledby="experiences-title">
+          <div class="section-heading">
+            <div><p class="eyebrow section-eyebrow">THE COLLECTION</p><h2 id="experiences-title">Where do you want to go?</h2></div>
+            <p class="section-note">Headphones on. World off.<br /><span>Audio plays at your device’s current volume.</span></p>
+          </div>
+
+          <div class="experience-grid">
+            <article class="experience-card card-drift" data-track="drift">
+              <div class="card-art art-drift" aria-hidden="true"><div class="drift-sun"></div><div class="drift-horizon"></div><div class="drift-wave wave-a"></div><div class="drift-wave wave-b"></div><span class="art-coordinate">01 / SLOW TIDE</span><span class="art-star">✳</span></div>
+              <div class="card-content"><div class="card-meta"><span>04:00 · AMBIENT</span><span class="card-number">01</span></div><h3>Slow tide</h3><p>Warm water, softer thoughts.</p><button class="launch-button" type="button" data-launch="drift"><span>Launch</span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+            </article>
+
+            <article class="experience-card card-afterglow" data-track="afterglow">
+              <div class="card-art art-afterglow" aria-hidden="true"><div class="glow-disc"></div><div class="glow-ring ring-a"></div><div class="glow-ring ring-b"></div><span class="art-coordinate">02 / LAST LIGHT</span><span class="glow-star">✳</span></div>
+              <div class="card-content"><div class="card-meta"><span>04:00 · SOFT SYNTH</span><span class="card-number">02</span></div><h3>Afterglow</h3><p>The day can end gently.</p><button class="launch-button" type="button" data-launch="afterglow"><span>Launch</span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+            </article>
+
+            <article class="experience-card card-rain" data-track="rain">
+              <div class="card-art art-rain" aria-hidden="true"><div class="rain-window"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rain-moon"></div><span class="art-coordinate">03 / WINDOW SEAT</span><span class="rain-glow"></span></div>
+              <div class="card-content"><div class="card-meta"><span>04:00 · RAIN STUDY</span><span class="card-number">03</span></div><h3>Window seat</h3><p>Let the rain hold the room.</p><button class="launch-button" type="button" data-launch="rain"><span>Launch</span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+            </article>
+
+            <article class="experience-card card-orbit" data-track="orbit">
+              <div class="card-art art-orbit" aria-hidden="true"><div class="orbit-planet planet-one"></div><div class="orbit-planet planet-two"></div><div class="orbit-path path-one"></div><div class="orbit-path path-two"></div><span class="art-coordinate">04 / FAR FROM HERE</span><span class="orbit-spark">✳</span></div>
+              <div class="card-content"><div class="card-meta"><span>04:00 · DEEP SPACE</span><span class="card-number">04</span></div><h3>Far from here</h3><p>Nothing to solve out there.</p><button class="launch-button" type="button" data-launch="orbit"><span>Launch</span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+            </article>
+          </div>
+          <p class="collection-footnote"><span class="footnote-mark">✳</span> A small reminder: this is a pause, not a destination. Come back when you’re ready.</p>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="wordmark footer-brand" href="#top"><span class="wordmark-mark">p.</span><span>parsed</span></a><span>Made for the in-between.</span><a href="#top">Back to the top ↑</a></footer>
+    </div>
+
+    <section class="stage stage-drift" id="fullscreenStage" aria-label="Listening experience" aria-hidden="true" tabindex="-1" hidden>
+      <div class="stage-backdrop" aria-hidden="true"><div class="stage-shape stage-shape-one"></div><div class="stage-shape stage-shape-two"></div><div class="stage-noise"></div></div>
+      <div class="stage-topline"><a class="wordmark stage-brand" href="#top" aria-label="parsed"><span class="wordmark-mark">p.</span><span>parsed</span></a><span class="stage-session">NOW PLAYING <i></i></span><button class="exit-button" id="exitButton" type="button" aria-label="Exit fullscreen and stop audio"><span class="exit-icon" aria-hidden="true">×</span><span>Exit</span></button></div>
+      <div class="stage-center"><div class="stage-art" id="stageArt" aria-hidden="true"><div class="stage-art-core"></div><div class="stage-art-ring ring-outer"></div><div class="stage-art-ring ring-inner"></div><span class="stage-art-spark">✳</span></div><p class="stage-kicker" id="stageKicker">01 — SLOW TIDE</p><h2 id="stageTitle">Slow tide</h2><p class="stage-description" id="stageDescription">Warm water, softer thoughts.</p><div class="equalizer" id="equalizer" role="img" aria-label="Audio is playing"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="volume-note"><span class="volume-dot"></span> PLAYING · FULL MEDIA LEVEL</p></div>
+      <div class="stage-bottom"><span>STAY HERE A WHILE</span><span class="stage-bottom-mark">p<span>.</span></span><span>SOUND ON · 100%</span></div>
+      <p class="stage-status" id="stageStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Audio elements are populated with small, locally generated loops by app.js. -->
+    <audio id="audio-drift" preload="auto" playsinline loop></audio>
+    <audio id="audio-afterglow" preload="auto" playsinline loop></audio>
+    <audio id="audio-rain" preload="auto" playsinline loop></audio>
+    <audio id="audio-orbit" preload="auto" playsinline loop></audio>
+  </body>
+</html>
