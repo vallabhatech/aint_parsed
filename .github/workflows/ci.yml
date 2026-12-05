@@ -1,4 +1,4 @@
-name: Static app CI
+name: Anime collection CI
 
 on:
   push:
@@ -28,9 +28,16 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm
 
-      - name: Check JavaScript syntax
-        run: node --check app.js
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Validate static app structure
-        run: node scripts/check-static.mjs
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
