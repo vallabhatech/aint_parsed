@@ -14,8 +14,14 @@ Then visit `http://localhost:8000`.
 
 ## Deploy
 
-- **GitHub Pages:** set the repository Pages source to the `main` branch and `/ (root)`.
-- **Vercel:** import the repository as a static site; leave the build command empty and set the output directory to `.`.
+- **Vercel:** connect the repository with Vercel Git integration. Pushes to `main` deploy to production; pull requests receive preview deployments. This is a static site with no build or install command.
+- **GitHub Pages:** alternatively, set the repository Pages source to the `main` branch and `/ (root)`.
+
+## CI and dependency updates
+
+- GitHub Actions checks JavaScript syntax and validates app assets, experience/audio wiring, mobile metadata, and fullscreen/audio requirements on pushes and pull requests targeting `main`.
+- Dependabot checks GitHub Actions dependencies weekly on Wednesday at 09:00 India time and groups updates into a single pull request. The app has no npm runtime or development dependencies, so there is no npm dependency manifest to update.
+- Vercel Git integration handles preview and production deployments. The CI workflow is a quality check; configure the GitHub check as required in repository branch protection if production deploys must wait for CI.
 
 ## Browser behavior
 
@@ -30,3 +36,6 @@ Then visit `http://localhost:8000`.
 - `index.html` — accessible experience cards, audio elements, and fullscreen stage.
 - `app.css` — responsive layouts, animated artwork, safe-area spacing, and the fullscreen fallback.
 - `app.js` — gesture-first fullscreen/audio flow, local WAV generation, and lifecycle cleanup.
+- `.github/workflows/ci.yml` — GitHub Actions static validation workflow.
+- `.github/dependabot.yml` — weekly GitHub Actions dependency updates.
+- `scripts/check-static.mjs` — dependency-free checks for app wiring and mobile/fullscreen requirements.
