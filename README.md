@@ -14,7 +14,7 @@ Then visit `http://localhost:8000`.
 
 ## Deploy
 
-- **Vercel:** connect the repository with Vercel Git integration. Pushes to `main` deploy to production; pull requests receive preview deployments. This is a static site with no build or install command.
+- **Vercel:** [open the live app](https://aint-parsed.vercel.app/). The repository is linked through Vercel Git integration; pushes to `main` deploy to production and pull requests get preview deployments. This static site has no build or install command.
 - **GitHub Pages:** alternatively, set the repository Pages source to the `main` branch and `/ (root)`.
 
 ## CI and dependency updates
