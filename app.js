@@ -40,10 +40,11 @@
       return (noiseState / 4294967296) * 2 - 1;
     };
     const presets = {
-      drift: { notes: [55, 82.41, 110, 164.81], noise: 0.035, filter: 0.12, pulse: 0.08 },
-      afterglow: { notes: [65.41, 98, 130.81, 196], noise: 0.018, filter: 0.08, pulse: 0.06 },
-      rain: { notes: [73.42, 110, 146.83, 220], noise: 0.14, filter: 0.045, pulse: 0.18 },
-      orbit: { notes: [49, 73.42, 98, 146.83], noise: 0.024, filter: 0.1, pulse: 0.04 }
+      // Keep the fundamental chords in the speaker-friendly midrange for phones.
+      drift: { notes: [220, 277.18, 329.63, 415.3], noise: 0.035, filter: 0.18, pulse: 0.08 },
+      afterglow: { notes: [196, 246.94, 293.66, 392], noise: 0.018, filter: 0.16, pulse: 0.06 },
+      rain: { notes: [261.63, 329.63, 392, 523.25], noise: 0.14, filter: 0.24, pulse: 0.18 },
+      orbit: { notes: [174.61, 220, 261.63, 349.23], noise: 0.024, filter: 0.18, pulse: 0.04 }
     }[kind];
 
     for (let i = 0; i < sampleCount; i += 1) {
@@ -52,7 +53,9 @@
       let tone = 0;
       presets.notes.forEach((hz, index) => {
         const detune = index * 0.17;
-        tone += Math.sin(2 * Math.PI * (hz + detune) * t) / (index + 1.5);
+        const fundamental = Math.sin(2 * Math.PI * (hz + detune) * t);
+        const overtone = Math.sin(2 * Math.PI * (hz * 2 + detune) * t) * 0.18;
+        tone += (fundamental + overtone) / (index + 1.5);
       });
       const rawNoise = random();
       filteredNoise += presets.filter * (rawNoise - filteredNoise);
@@ -63,7 +66,8 @@
 
     let peak = 0;
     for (let i = 0; i < sampleCount; i += 1) peak = Math.max(peak, Math.abs(samples[i]));
-    const scale = peak ? 0.68 / peak : 1;
+    // Normalize each generated loop close to full digital level; the media and master gain stay at 1.0.
+    const scale = peak ? 0.95 / peak : 1;
     const buffer = new ArrayBuffer(44 + sampleCount * 2);
     const view = new DataView(buffer);
     const writeText = (offset, value) => [...value].forEach((char, index) => view.setUint8(offset + index, char.charCodeAt(0)));

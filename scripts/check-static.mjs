@@ -35,5 +35,6 @@ assert.match(js, /visibilitychange/);
 assert.match(js, /pagehide/);
 assert.match(js, /audio\.volume = 1/);
 assert.match(js, /masterGain\.gain\.value = 1/);
+assert.match(js, /0\.95 \/ peak/, 'Generated tracks must be normalized close to full digital level.');
 
 console.log(`Static app checks passed (${launchTracks.length} experiences, ${localAssetRefs.length} local assets).`);

@@ -26,7 +26,7 @@ Then visit `http://localhost:8000`.
 ## Browser behavior
 
 - Launch starts fullscreen and audio from the same tap/click handler. Standard Fullscreen API and vendor-prefixed methods are attempted first; when unavailable or rejected, the stage uses a fixed, safe-area-aware `100dvh` overlay.
-- Audio is synthesized into small WAV loops in the browser, so playback has no remote media dependency. Each track runs through one shared Web Audio `GainNode` at `1.0`; HTML media volume is also set to `1.0`. The OS/device volume remains controlled by the user.
+- Audio is synthesized into small, phone-speaker-friendly WAV loops in the browser and normalized close to full digital level, so playback has no remote media dependency. Each track runs through one shared Web Audio `GainNode` at `1.0`; HTML media volume is also set to `1.0`. The OS/device volume remains controlled by the user; browser code cannot raise the hardware volume slider.
 - Audio pauses and resets on `visibilitychange` when the page is hidden and on `pagehide`. Browsers decide when these lifecycle events fire; a web page cannot directly observe a physical Home-button press.
 - The app does not pause audio on fullscreen or resize events. The Exit button stops audio and resets the track. Escape exits and stops audio where the browser delivers that key event.
 - iOS Safari may not expose fullscreen for a non-video element. The CSS overlay is the fallback; a physical iPhone silent switch, OS volume, autoplay policy, or browser lifecycle policy can still affect sound.
